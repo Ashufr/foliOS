@@ -1,0 +1,30 @@
+# Local dev dependencies. Production uses Neon (Postgres) and Upstash (Redis) instead.
+# Start:  docker compose -f infra/docker-compose.local.yml up -d
+# Stop:   docker compose -f infra/docker-compose.local.yml down
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: folios
+      POSTGRES_USER: folios
+      POSTGRES_PASSWORD: folios
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U folios -d folios"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:

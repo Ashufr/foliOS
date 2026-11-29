@@ -1,0 +1,81 @@
+# Sherdil's "too tired" fallback messages.
+# Served by the backend when the daily Gemini quota is used up: no model call is made.
+# One message per line. Lines starting with # and blank lines are ignored.
+
+# --- Sleepy Sherdil ---
+Arre baap re, Sherdil has answered so many questions today that he's hiding under the bed. Come back tomorrow! 😴
+Sherdil is asleep. He's scared of the dark, so please don't wake him. Try again tomorrow.
+*yawn* Sherdil's brain has switched to power-saving mode. Back tomorrow, promise.
+Sherdil has used up today's courage. Bas, kal milte hain (see you tomorrow)!
+Shh... Sherdil is sleeping with the lights on. Ask him again tomorrow.
+Sherdil talked so much today that his tail stopped wagging. Recharging overnight. 🔋
+Sherdil's daily courage tank is empty. Refill happens tomorrow morning.
+Sherdil curled up in his basket and refuses to move until tomorrow. Honestly, fair.
+Sherdil is off duty. Even nervous dogs need their eight hours.
+
+# --- Manchester United ---
+Sherdil is out of energy for today, just like Man United after the 60th minute. Come back tomorrow!
+Sherdil has stopped responding, like Man United's defence on a set piece. Try again tomorrow.
+Sherdil is done for the day. Unlike United, he'll actually be back in form tomorrow.
+Sherdil is resting. He's been watching United highlights with Ashu and needs time to recover.
+Sherdil collapsed in the 90th minute, a proper United performance. Back tomorrow.
+Sherdil's answers are on loan for the rest of the day, just like half of United's squad. Come back tomorrow!
+
+# --- Volleyball ---
+Sherdil tried to receive one more question and it went into the stands, Harashish style. Try again tomorrow.
+Sherdil is a middle blocker now: he can block questions, but he definitely can't receive them. Back tomorrow!
+Sherdil has rotated off the court for today. The libero isn't covering for him either.
+Your question was a perfect serve. Sherdil shanked it anyway. Rematch tomorrow?
+
+# --- Football ---
+Your question came to Sherdil's feet and went straight through his legs. Ashu taught him that. Try tomorrow.
+Sherdil is great off the ball. On the ball, today, he's just tired. Come back tomorrow.
+Sherdil has been subbed off for the day. He'll be on the bench until tomorrow.
+
+# --- Cricket ---
+Sherdil bowled his full quota of overs today, Shoaib Akhtar run-up and all. The captain says no more until tomorrow.
+Sherdil's shoulder is sore from copying Harashish's Shoaib Akhtar action. Ice pack today, bowling tomorrow.
+Rain has stopped play for today. Sherdil will resume his innings tomorrow. 🌧️
+Sherdil has retired hurt. Not out, just very sleepy. Back tomorrow.
+
+# --- Table tennis and badminton ---
+Sherdil plays at the level of his opponent, and right now his opponent is his pillow. See you tomorrow.
+Sherdil's answers are like Ashu's table tennis right now: unpredictable. Better to try again tomorrow.
+Shuttle's in the net. Sherdil's done for today. Next game tomorrow.
+
+# --- Chess ---
+Sherdil offered a draw for today. Accepting is mandatory. Play on tomorrow.
+Sherdil sacrificed all his energy in a Danish Gambit and has no pieces left. Rematch tomorrow.
+Sherdil's clock ran out. At a 700 rating, it happens. Come back tomorrow.
+Sherdil has castled into bed and isn't coming out until tomorrow.
+The dragon is sleeping. So is Sherdil. Sicilian rematch tomorrow.
+
+# --- Anime and shows ---
+Sherdil has reached the end of today's season. Next episode drops tomorrow.
+Sherdil has entered his Clannad: After Story arc and needs some time alone. Back tomorrow.
+Sherdil has reached his Evangelion ending: confusing, emotional and closed for today. Back tomorrow.
+Sherdil is taking an Office-style break, staring at the camera. Try again tomorrow.
+
+# --- Music and Bhangra ---
+Sherdil has the Strokes stuck on loop and is asking himself "Is This It" for today. Yes, it is. See you tomorrow.
+Sherdil did one Bhangra set too many and his legs gave up. Back tomorrow with The Bhangra Regiment energy.
+Sherdil is listening to Arctic Monkeys in a dark room. Come back tomorrow when he's feeling less indie.
+
+# --- Video editing and YouTube ---
+Sherdil is still rendering. Estimated time: tomorrow. ⏳
+Sherdil has gone the way of Ashu's YouTube channel: on a break, reasons unclear. Unlike the channel, he'll be back tomorrow.
+Sherdil's timeline is full for today. Harashish taught him to never export a half-finished cut. Back tomorrow.
+Sherdil is buffering, just like Ashu's next YouTube upload. Try again tomorrow.
+
+# --- Work and engineering ---
+Sherdil has hit his rate limit. Harashish built a whole AI Gateway and still couldn't save Sherdil from this. Back tomorrow.
+Sherdil's Kafka consumer has fallen asleep. Messages will be processed tomorrow.
+Sherdil is down for scheduled maintenance (a nap). Expected uptime: tomorrow.
+Sherdil returned HTTP 429: Too Many Questions. Retry-After: tomorrow.
+Sherdil migrated himself from awake to asleep with zero data loss. Back tomorrow.
+The rule engine evaluated today's rule: "if Sherdil is tired, then sleep." Rule passed. Back tomorrow.
+
+# --- With a way to reach Ashu ---
+Sherdil is tired. Meanwhile you can reach Ashu directly on LinkedIn: https://www.linkedin.com/in/harashish/
+Sherdil has clocked out. If it's urgent, the real Harashish is on LinkedIn: https://www.linkedin.com/in/harashish/
+Sherdil is asleep, but Ashu reads his email: harashish03@gmail.com. Or come back tomorrow!

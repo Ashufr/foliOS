@@ -1,0 +1,68 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: folios-api
+  config:
+    # Load backend/.env locally (KEY=value lines). On the VM, env vars come from docker compose.
+    import: optional:file:.env[.properties]
+  threads:
+    virtual:
+      enabled: true
+
+  # Local defaults match infra/docker-compose.local.yml; prod overrides via env vars (Neon).
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/folios}
+    username: ${DATABASE_USERNAME:folios}
+    password: ${DATABASE_PASSWORD:folios}
+    hikari:
+      maximum-pool-size: 5
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  # Local default is the compose Redis; prod uses Upstash (rediss://...).
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+
+  ai:
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemma-4-31b-it}
+          temperature: 0.7
+          max-output-tokens: 1024
+        embedding:
+          api-key: ${GEMINI_API_KEY}
+          text:
+            model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+            dimensions: 768
+    vectorstore:
+      pgvector:
+        # Table and index are created by Flyway (V1__init.sql), not by Spring AI.
+        initialize-schema: false
+        table-name: vector_store
+        dimensions: 768
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+folios:
+  quota:
+    # Shown at random when the daily Gemini limit is hit; no model call is made.
+    tired-messages-file: classpath:prompts/tired-messages.txt
