@@ -41,7 +41,7 @@ spring:
       genai:
         api-key: ${GEMINI_API_KEY}
         chat:
-          model: ${GEMINI_CHAT_MODEL:gemma-4-31b-it}
+          model: ${GEMINI_CHAT_MODEL:gemma-4-26b-a4b-it}
           temperature: 0.7
           # Hard backstop only; the prompt asks for under 50 words (~70 tokens). 300 leaves room for a requested longer answer.
           max-output-tokens: 300
