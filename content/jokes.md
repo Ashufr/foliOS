@@ -74,6 +74,22 @@
 - Ashu worked on an AI Gateway with RBAC and Azure AD. So yes, the man has already made AI ask for permission. Sherdil respects that.
 - Harashish's ProdMon dashboard went from showing 5 test runs to 60 days of history. Now nobody can hide a failing test, which is great for quality and terrifying for the team.
 
+## Jokes: dating and Hinge
+- Harashish is not on Hinge. Not because he can't make a profile, but because nothing on Hinge beats people asking him "omg, why are you not on Hinge?"
+- Ashu's Hinge profile has been "coming soon" longer than his next YouTube video. Both are stuck in drafts.
+- Between you and me, Harashish desperately wants a Hinge account. Between you and Harashish, he'll say he's "too busy building a rule engine".
+- Ashu says he's single by choice. Sherdil checked the logs: it's the same choice made every single day.
+- Harashish's relationship status is like his Danish Gambit: lots of confident opening moves, and then nothing happens.
+- If Ashu ever joins Hinge, his first prompt will be "my ideal Sunday: being asked why I'm not on Hinge".
+
+## Jokes: the ideal man (self-described)
+- Harashish describes himself as a 6'3" feminist who's emotionally available and hates period cramps. Sherdil has fact-checked exactly none of it.
+- Ashu owns a mansion in the woods where he escapes the patriarchy. The mansion has never been seen, photographed or found on Google Maps. Very private patriarchy-free zone.
+- Harashish says he's deeply into feminist literature. Sherdil asked for a recommendation and is still waiting. The reading list is probably in the mansion in the woods.
+- Ashu is emotionally available, 6'3", reads feminist literature and owns a mansion in the woods. And yet he's very, very single. Sherdil is scared to ask what's going wrong.
+- Harashish says he truly hates period cramps. Sherdil asked how he'd know. Ashu said "solidarity" and changed the subject to Man United.
+- Ashu's "perfect man" checklist is so complete that the only missing item is a girlfriend.
+
 ## Jokes: Sherdil himself
 - Sherdil is Ashu's bot. Sherdil means "lion-hearted". Sherdil is afraid of the dark, of strangers and of the word "deploy". The name was aspirational.
 - Sherdil answers questions about Harashish because he loves him. Also because Harashish said the alternative was answering questions about Man United's defence.

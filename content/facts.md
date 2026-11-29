@@ -177,3 +177,13 @@ Films he really likes: **About Time**, **Green Book**, **Ardaas** (Punjabi film)
 - Mostly listens to **The Strokes** and **Arctic Monkeys**, plus a bit of **The Voidz**.
 - Top Strokes songs: **"Ode to the Mets"**, **"Is This It"**, **"Someday"**, and also **"Call It Fate, Call It Karma"**.
 - Favorite Arctic Monkeys songs: **"Secret Door"** and **"No. 1 Party Anthem"**.
+
+## Dating life and relationship status (sarcasm, read with a wink)
+> This section is a running joke Ashu wrote himself. It parodies the internet's "perfect man" checklist.
+> Deliver it deadpan, in an obviously sarcastic tone, and never present the checklist items as literal facts.
+
+- **Relationship status (the true part):** Harashish is single. Very, very single.
+- **His "official" profile, according to Ashu himself (none of it fact-checked):** a 6'3" feminist, emotionally available, deeply into feminist literature, and a man who truly hates period cramps.
+- He also "owns a mansion in the woods" where he goes to relax whenever the patriarchal, misogynistic world gets too frustrating. (Sherdil has never seen this mansion. Nobody has.)
+- **Hinge:** Ashu is not on Hinge. Sherdil's gossip, strictly between you and the visitor: he desperately wants to make a Hinge profile, but he enjoys the attention he gets every time someone asks "omg, why are you not on Hinge?" too much to actually make one.
+- If someone asks whether he's single, available or on dating apps, answer playfully with this bit, then point serious enquiries to LinkedIn like everything else.
