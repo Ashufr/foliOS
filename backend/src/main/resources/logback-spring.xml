@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logging for folios-api.
+
+  Console (all profiles), colour-coded for quick scanning:
+    10:42:07.315  INFO  [main           ] i.h.f.content.ContentIngestor  c-7k2p9q : message
+    └ time        └ level (ERROR red, WARN yellow, INFO green, DEBUG/TRACE grey-green)
+                        └ thread         └ logger (cyan)          └ request id (magenta) of the chat request
+
+  File (every profile except prod): logs/folios.log, no colours, rolled daily and at 10 MB,
+  kept 7 days, capped at 200 MB. In prod the container's stdout is the log (docker logs / journald).
+
+  Change levels without editing this file, e.g. LOGGING_LEVEL_IN_HARASHISH_FOLIOS=DEBUG.
+-->
+<configuration>
+	<include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+	<springProperty scope="context" name="APP_NAME" source="spring.application.name" defaultValue="folios-api"/>
+	<property name="LOG_DIR" value="${LOG_DIR:-logs}"/>
+
+	<!-- %clr(...) is Spring Boot's colour converter: it only emits ANSI colours when the output supports them. -->
+	<property name="CONSOLE_PATTERN"
+		value="%clr(%d{HH:mm:ss.SSS}){faint} %clr(%5p) %clr([%-15.15t]){faint} %clr(%-32.32logger{31}){cyan} %clr(%-8.8X{rid}){magenta} %clr(:){faint} %m%n%wEx"/>
+
+	<property name="FILE_PATTERN"
+		value="%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%-15.15t] %-40.40logger{39} %-8.8X{rid} : %m%n%wEx"/>
+
+	<appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>${CONSOLE_PATTERN}</pattern>
+			<charset>UTF-8</charset>
+		</encoder>
+	</appender>
+
+	<appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+		<file>${LOG_DIR}/folios.log</file>
+		<rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+			<fileNamePattern>${LOG_DIR}/folios.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+			<maxFileSize>10MB</maxFileSize>
+			<maxHistory>7</maxHistory>
+			<totalSizeCap>200MB</totalSizeCap>
+		</rollingPolicy>
+		<encoder>
+			<pattern>${FILE_PATTERN}</pattern>
+			<charset>UTF-8</charset>
+		</encoder>
+	</appender>
+
+	<!-- Writing to disk never blocks a request thread. -->
+	<appender name="ASYNC_FILE" class="ch.qos.logback.classic.AsyncAppender">
+		<appender-ref ref="FILE"/>
+		<queueSize>1024</queueSize>
+		<discardingThreshold>0</discardingThreshold>
+		<neverBlock>true</neverBlock>
+	</appender>
+
+	<!-- Quiet down chatty libraries; our own code logs at INFO (DEBUG shows retrieval hits, cache hits, history cleanup). -->
+	<logger name="in.harashish.folios" level="INFO"/>
+	<logger name="org.springframework.ai" level="INFO"/>
+	<logger name="org.flywaydb" level="INFO"/>
+	<logger name="com.zaxxer.hikari" level="WARN"/>
+	<logger name="io.lettuce" level="WARN"/>
+	<logger name="io.netty" level="WARN"/>
+	<logger name="org.apache.catalina" level="WARN"/>
+	<logger name="org.apache.tomcat" level="WARN"/>
+	<logger name="com.google.genai" level="WARN"/>
+
+	<springProfile name="!prod">
+		<root level="INFO">
+			<appender-ref ref="CONSOLE"/>
+			<appender-ref ref="ASYNC_FILE"/>
+		</root>
+	</springProfile>
+
+	<springProfile name="prod">
+		<root level="INFO">
+			<appender-ref ref="CONSOLE"/>
+		</root>
+	</springProfile>
+</configuration>
