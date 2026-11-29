@@ -1,0 +1,4 @@
+# Only the built JAR is needed (see Dockerfile). Keeping everything else out makes builds faster
+# and guarantees .env files and logs never end up in an image.
+*
+!target/folios-api-*.jar

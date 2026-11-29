@@ -1,0 +1,99 @@
+# Production stack on the Oracle VM (/opt/folios/docker-compose.yml).
+#
+#   cloudflared (systemd service on the VM) ──► 127.0.0.1:8080 api ──► postgres:5432 (pgvector)
+#                                                                  └──► redis:6379
+#
+# Nothing is published to the internet: visitors arrive through the Cloudflare Tunnel, an outbound
+# connection made by cloudflared, which runs on the host (not in this file) and forwards
+# api.harashish.in to localhost:8080. The other 127.0.0.1 ports are for the SSH tunnel from a laptop.
+#
+# cloudflared setup (once):  sudo apt-get install cloudflared
+#                            sudo cloudflared service install <tunnel token>
+#                            Cloudflare public hostname: api.harashish.in -> HTTP localhost:8080
+#
+# Databases:   postgres "folios" = prod (used by api)      "folios_dev" = laptop development
+#              redis db 0        = prod (used by api)      redis db 1   = laptop development
+#
+# Secrets live in /opt/folios/.env (chmod 600), see .env.example next to this file.
+#
+# Deploy a new API version:   docker compose pull api && docker compose up -d api
+# Follow the API logs:         docker compose logs -f api
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"   # cap Docker's own log files so they can't fill the disk
+    max-file: "3"
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: folios
+      POSTGRES_USER: folios
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "max_connections=30"]
+    mem_limit: 768m
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U folios -d folios"]
+      interval: 10s
+      retries: 5
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}",
+              "--appendonly", "no", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    mem_limit: 192m
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    ports:
+      - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a $$REDIS_PASSWORD --no-auth-warning ping | grep PONG"]
+      interval: 10s
+      retries: 5
+    logging: *default-logging
+
+  api:
+    image: ${API_IMAGE:-ghcr.io/ashufr/folios-api:latest}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      LOG_COLORS: never
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+      DATABASE_URL: jdbc:postgresql://postgres:5432/folios
+      DATABASE_USERNAME: folios
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      # Optional overrides (defaults in application.yml):
+      # GEMINI_CHAT_MODEL: gemma-4-31b-it
+      # QUOTA_DAILY_LIMIT: 1000
+      # RATE_LIMIT_PER_MINUTE: 6
+    mem_limit: 1536m
+    ports:
+      - "127.0.0.1:8080:8080"   # cloudflared (on the host) forwards api.harashish.in here; not reachable from outside
+    healthcheck:
+      # The JRE image has bash but no curl, so ask the readiness probe over bash's /dev/tcp.
+      test: ["CMD", "bash", "-c",
+             "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health/readiness HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 90s   # first start embeds all content sections
+    logging: *default-logging
+
+volumes:
+  pgdata:

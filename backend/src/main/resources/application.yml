@@ -5,6 +5,10 @@ server:
 spring:
   application:
     name: folios-api
+  output:
+    ansi:
+      # Coloured console logs (see logback-spring.xml). Set LOG_COLORS=never where logs go to files or Docker.
+      enabled: ${LOG_COLORS:always}
   config:
     # Load backend/.env locally (KEY=value lines). On the VM, env vars come from docker compose.
     import: optional:file:.env[.properties]
@@ -28,6 +32,9 @@ spring:
   data:
     redis:
       url: ${REDIS_URL:redis://localhost:6379}
+      # Fail fast: limits fail open if Redis is down, so a slow Redis must not stall every chat.
+      timeout: 2s
+      connect-timeout: 3s
 
   ai:
     google:
@@ -36,7 +43,12 @@ spring:
         chat:
           model: ${GEMINI_CHAT_MODEL:gemma-4-31b-it}
           temperature: 0.7
-          max-output-tokens: 1024
+          # Hard backstop only; the prompt asks for under 50 words (~70 tokens). 300 leaves room for a requested longer answer.
+          max-output-tokens: 300
+          # Gemma 4 thinks before answering unless told not to: HIGH = on, MINIMAL = off.
+          # With thinking on, the first visible word took ~48 s; a portfolio chat needs quick, short answers.
+          thinking-level: ${GEMINI_THINKING_LEVEL:MINIMAL}
+          include-thoughts: false
         embedding:
           api-key: ${GEMINI_API_KEY}
           text:
@@ -63,6 +75,42 @@ management:
       show-details: never
 
 folios:
+  content:
+    # Each file is split into one chunk per `##` section. Only changed sections are re-embedded.
+    ingest-on-startup: true
+    sources:
+      - location: classpath:content/facts.md
+        kind: fact
+      - location: classpath:content/jokes.md
+        kind: joke
+
+  retrieval:
+    facts-top-k: 5
+    facts-threshold: 0.55
+    # At most one joke per answer, and only if it is on topic.
+    jokes-top-k: 1
+    jokes-threshold: 0.6
+
+  chat:
+    max-message-length: 500
+    max-history-turns: 12
+    max-turn-length: 2000
+    timeout: 60s
+
   quota:
-    # Shown at random when the daily Gemini limit is hit; no model call is made.
+    # Shared Gemini budget for the whole site. Past either limit, Sherdil sends a tired message instead of calling the model.
+    daily-limit: ${QUOTA_DAILY_LIMIT:1000}
+    per-minute-limit: ${QUOTA_PER_MINUTE_LIMIT:25}
+    # Resets at midnight Pacific, like the Gemini API's daily quota.
+    zone: America/Los_Angeles
+    # After Gemini itself answers 429, stop calling it for this long.
+    cooldown: 5m
     tired-messages-file: classpath:prompts/tired-messages.txt
+
+  rate-limit:
+    # Per visitor (by IP). Over the limit, /api/chat answers HTTP 429.
+    per-minute: ${RATE_LIMIT_PER_MINUTE:6}
+    per-day: ${RATE_LIMIT_PER_DAY:100}
+
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,https://harashish.in,https://www.harashish.in}
