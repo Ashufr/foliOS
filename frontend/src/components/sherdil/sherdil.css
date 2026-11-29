@@ -5,7 +5,10 @@
  *                                every other 12fps frame of 1-57, blink trimmed to 39/42/45, loop cut where frame 58 matches frame 1)
  *   think   36 frames at 12 fps  paw on chin + worried glance, ping-pong loop (Masko "Think then answer")
  *   answer  22 frames at 12 fps  gulp, idea hop, proud grin; plays once, holds last frame
- *   idle    1 frame              static grin: first paint and reduced motion
+ *   still   1 frame              static grin
+ *
+ * Exactly one background image is active at a time. The component sets data-state to "still"
+ * until the state's sheet has decoded, so a half-loaded sheet never shows and nothing is layered.
  */
 .sherdil {
   width: var(--sherdil-size, 128px);
@@ -18,8 +21,8 @@
 }
 
 .sherdil[data-state="idle"] {
-  background-image: url("/mascot/sherdil-rest.png"), url("/mascot/sherdil-idle.png");
-  /* 27 frames at 8 fps = 3.375s: shallow breathing, one short blink, seamless loop */
+  background-image: url("/mascot/sherdil-rest.png");
+  /* 27 frames at 8 fps = 3.375s; the clip loops seamlessly */
   animation: sherdil-play 3.375s steps(27, jump-none) infinite;
 }
 
