@@ -78,6 +78,8 @@ services:
       DATABASE_USERNAME: folios
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
       REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+      # Joke frequency: lower = more jokes (0.45 default). Set JOKES_THRESHOLD in .env to tune.
+      JOKES_THRESHOLD: ${JOKES_THRESHOLD:-0.45}
       # Optional overrides (defaults in application.yml):
       # GEMINI_CHAT_MODEL: gemma-4-31b-it
       # QUOTA_DAILY_LIMIT: 1000
