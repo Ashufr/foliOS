@@ -1,0 +1,47 @@
+/* Plain global CSS (not a CSS Module): the Tailwind turbopack loader in next.config.ts treats every *.css as global. */
+/*
+ * Sherdil sprite animation. Sheets are one row of 192x192 frames (see public/mascot/).
+ *   rest    27 frames at 8 fps   shallow breathing + one short blink, seamless loop (Masko "Resting calm":
+ *                                every other 12fps frame of 1-57, blink trimmed to 39/42/45, loop cut where frame 58 matches frame 1)
+ *   think   36 frames at 12 fps  paw on chin + worried glance, ping-pong loop (Masko "Think then answer")
+ *   answer  22 frames at 12 fps  gulp, idea hop, proud grin; plays once, holds last frame
+ *   idle    1 frame              static grin: first paint and reduced motion
+ */
+.sherdil {
+  width: var(--sherdil-size, 128px);
+  height: var(--sherdil-size, 128px);
+  flex: none;
+  background-repeat: no-repeat;
+  background-size: auto 100%;
+  background-position: 0 0;
+  background-image: url("/mascot/sherdil-idle.png");
+}
+
+.sherdil[data-state="idle"] {
+  background-image: url("/mascot/sherdil-rest.png"), url("/mascot/sherdil-idle.png");
+  /* 27 frames at 8 fps = 3.375s: shallow breathing, one short blink, seamless loop */
+  animation: sherdil-play 3.375s steps(27, jump-none) infinite;
+}
+
+.sherdil[data-state="thinking"] {
+  background-image: url("/mascot/sherdil-think.png");
+  /* steps(N, jump-none) lands on N positions (0..100%), one per frame */
+  animation: sherdil-play 3s steps(36, jump-none) infinite alternate;
+}
+
+.sherdil[data-state="answering"] {
+  background-image: url("/mascot/sherdil-answer.png");
+  animation: sherdil-play 1.83s steps(22, jump-none) 1 forwards;
+}
+
+@keyframes sherdil-play {
+  from { background-position: 0% 0; }
+  to   { background-position: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sherdil[data-state] {
+    animation: none;
+    background-image: url("/mascot/sherdil-idle.png");
+  }
+}
