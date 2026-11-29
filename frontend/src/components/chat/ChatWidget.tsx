@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Sherdil, type SherdilState } from "@/components/sherdil/Sherdil";
 import { MAX_MESSAGE_LENGTH, streamChat, type ChatTurn } from "@/lib/chat";
+import { useTypewriter } from "./useTypewriter";
 
 type Message = ChatTurn & { id: number };
 
@@ -85,6 +86,9 @@ export function ChatWidget() {
     });
   }
 
+  // The API sends the reply in a few big chunks; the typewriter reveals them as steady typing.
+  const typer = useTypewriter((text) => appendToLast(text));
+
   async function send(text: string) {
     const message = text.trim().slice(0, MAX_MESSAGE_LENGTH);
     if (!message || busy) return;
@@ -113,13 +117,15 @@ export function ChatWidget() {
             started = true;
             setMascot("answering");
           }
-          appendToLast(t);
+          typer.push(t);
         },
         onTired: (t) => {
+          typer.reset();
           appendToLast(t, true);
           setMascot("idle");
         },
         onError: (t) => {
+          typer.reset();
           appendToLast(t, true);
           setMascot("idle");
         },
@@ -127,6 +133,8 @@ export function ChatWidget() {
       controller.signal,
     );
 
+    // Let the typewriter finish revealing the reply before unlocking the input.
+    await typer.finish();
     setBusy(false);
     if (!started) setMascot("idle");
     // Hold the proud answer pose for a moment, then go back to resting (unless a new question started).
