@@ -59,8 +59,9 @@ export function useTypewriter(write: (text: string) => void) {
     if (ending.current) settle();
   }, [settle, stop]);
 
+  // A named function expression, so each frame can schedule the next one by referring to itself.
   const tick = useCallback(
-    (now: number) => {
+    function tick(now: number) {
       const dt = lastTime.current ? Math.min(now - lastTime.current, 100) / 1000 : 0;
       lastTime.current = now;
 

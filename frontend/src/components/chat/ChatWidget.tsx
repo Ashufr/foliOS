@@ -3,14 +3,20 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Sherdil, type SherdilState } from "@/components/sherdil/Sherdil";
 import { MAX_MESSAGE_LENGTH, streamChat, type ChatTurn } from "@/lib/chat";
+import { useSherdilRequests } from "@/os/assistant/sherdilEvents";
+import { readViewport } from "@/os/hooks/useViewport";
+import { CATALOG, matchCommand } from "@/os/intent";
+import { useOsActions } from "@/os/state/hooks";
+
+import { failedReply, openedReply } from "./sherdilLines";
 import { useTypewriter } from "./useTypewriter";
 
 type Message = ChatTurn & { id: number };
 
 const SUGGESTIONS = [
   "What does Harashish work on?",
+  "Show me his projects",
   "Does Ashu play any sports?",
-  "What's his tech stack?",
 ];
 
 const GREETING =
@@ -88,6 +94,13 @@ export function ChatWidget() {
 
   // The API sends the reply in a few big chunks; the typewriter reveals them as steady typing.
   const typer = useTypewriter((text) => appendToLast(text));
+  const os = useOsActions();
+
+  // Menu bar search icon and Help → Ask Sherdil open the chat from anywhere in the OS.
+  useSherdilRequests(() => {
+    setOpen(true);
+    setHint(false);
+  });
 
   async function send(text: string) {
     const message = text.trim().slice(0, MAX_MESSAGE_LENGTH);
@@ -104,6 +117,21 @@ export function ChatWidget() {
     clearTimeout(settle.current);
     setMascot("thinking");
 
+    // Tier 0: clear commands ("open resume", "show projects", "resume kholo") run instantly here,
+    // with no model call. Everything else goes to the backend as a normal question.
+    const intent = matchCommand(message, CATALOG);
+    if (intent) {
+      const result = os.run(intent.action);
+      setMascot("answering");
+      typer.push(result.ok ? openedReply(result.label) : failedReply(result.reason, intent.action.type === "start_tour"));
+      await typer.finish();
+      setBusy(false);
+      // On phones the chat covers the screen: close it so the visitor sees what just opened.
+      if (result.ok && readViewport().compact) setOpen(false);
+      settle.current = setTimeout(() => setMascot((m) => (m === "answering" ? "idle" : m)), 2500);
+      return;
+    }
+
     const controller = new AbortController();
     abort.current = controller;
     let started = false;
@@ -118,6 +146,11 @@ export function ChatWidget() {
             setMascot("answering");
           }
           typer.push(t);
+        },
+        // Tier 1/2 (backend): the OS validates the target, so a bad or made-up target does nothing.
+        onAction: (action) => {
+          const result = os.run(action);
+          if (!result.ok) console.warn("[sherdil] backend action rejected", action, result.reason);
         },
         onTired: (t) => {
           typer.reset();
@@ -147,7 +180,8 @@ export function ChatWidget() {
   }
 
   return (
-    <div className="pointer-events-none fixed right-3 bottom-2 z-50 flex flex-col items-end sm:right-6 sm:bottom-4">
+    // Above windows and the dock (z 6000 = theme.z.assistant); on phones it sits above the dock bar.
+    <div className="pointer-events-none fixed right-3 bottom-[84px] z-[6000] flex flex-col items-end sm:right-6 sm:bottom-4">
       {open && (
         <section
           id="sherdil-chat"
