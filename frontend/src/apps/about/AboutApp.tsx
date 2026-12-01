@@ -8,11 +8,11 @@ import { Card, externalLinkProps, Heading, Lead, LinkButton, Muted, Page, Sectio
 
 /** A spoof of an "about this computer" window, describing Ashu instead. */
 const SPECS: { label: string; value: string }[] = [
-  { label: "Model", value: "Harashish v25 (\"Ashu\")" },
+  { label: "Model", value: "Harashish v23 (\"Ashu\")" },
   { label: "Role", value: person.headline },
   { label: "Based in", value: person.location },
   { label: "Education", value: `${education.degree}, ${education.school} · ${education.grade}` },
-  { label: "Processor", value: "Chai-powered, burstable to 100% under deadlines" },
+  { label: "Processor", value: "Chaa-powered, burstable to 100% under deadlines" },
   { label: "Known issues", value: "Supports Manchester United" },
 ];
 
