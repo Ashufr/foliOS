@@ -121,7 +121,7 @@ const ABOUT: [string, ReactNode][] = [
   ["Name", "foliOS"],
   ["Made by", "Harashish Chaine"],
   [
-    "Inspired by",
+    "Inspired by (copied from)",
     <InlineLink key="inspiration" href={INSPIRATION.href} target="_blank" rel="noopener noreferrer">
       {INSPIRATION.name}
     </InlineLink>,
