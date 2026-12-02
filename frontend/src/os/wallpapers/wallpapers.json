@@ -1,0 +1,185 @@
+{
+  "baseUrl": "https://img.harashish.in",
+  "categories": [
+    "landscapes",
+    "minimalist"
+  ],
+  "wallpapers": [
+    {
+      "id": "sandstone",
+      "name": "Sandstone",
+      "category": "landscapes",
+      "light": {
+        "width": 3840,
+        "height": 2160,
+        "color": "#919293",
+        "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBQCdASogABIAPt1gp0yopaOiMAgBEBuJZwDG9CHhl4mt7PvistR1S3xvrn9daiEIAPxS9c9G0b8ncSathGgLX5vdoxIy53DLWzLmAm5YWf2k/UL4e4M1DDedAYkhtPxuNoH2qfkNHCea88Y/vmmHjKU1qgLyWify6JqAAAA=",
+        "tone": "light",
+        "thumb": "sandstone/light-thumb.0300e60c30.webp",
+        "avif": {
+          "1280": "sandstone/light-1280.4502cae6f7.avif",
+          "1920": "sandstone/light-1920.b54a8b253f.avif",
+          "2560": "sandstone/light-2560.c4c29e056b.avif",
+          "3840": "sandstone/light-3840.67c6a7e031.avif"
+        },
+        "webp": {
+          "1280": "sandstone/light-1280.aaf747a351.webp",
+          "1920": "sandstone/light-1920.80bc883e2d.webp",
+          "2560": "sandstone/light-2560.e8650c2447.webp",
+          "3840": "sandstone/light-3840.6ee5416e3d.webp"
+        },
+        "source": "1:92d092810c3b37e8"
+      },
+      "dark": {
+        "width": 3840,
+        "height": 2160,
+        "color": "#2b2c2d",
+        "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBQCdASogABIAPt1kp02opaOiMBgIARAbiWcAAI91tmqjcYP/98IcW51HBZnm13bmAAD+93JNLrFfwpwg9zaHoi3KDht6nsfFqEBzw0+neXKU2YYd2qEdOvx+ds7wMR5F+yC7QBg51Gs2gqEuCWU4W9HeoryCbaigAAAA",
+        "tone": "dark",
+        "thumb": "sandstone/dark-thumb.59dda73fc4.webp",
+        "avif": {
+          "1280": "sandstone/dark-1280.1455901dc0.avif",
+          "1920": "sandstone/dark-1920.d4e0cf576f.avif",
+          "2560": "sandstone/dark-2560.5ef52a871a.avif",
+          "3840": "sandstone/dark-3840.b1588dc509.avif"
+        },
+        "webp": {
+          "1280": "sandstone/dark-1280.2956e89bbe.webp",
+          "1920": "sandstone/dark-1920.61994eaf3c.webp",
+          "2560": "sandstone/dark-2560.b5092ed0af.webp",
+          "3840": "sandstone/dark-3840.4468c122b9.webp"
+        },
+        "source": "1:b6f0f3948af83021"
+      }
+    },
+    {
+      "id": "arcs",
+      "name": "Arcs",
+      "category": "minimalist",
+      "light": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#d6d6d6",
+        "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAACwBACdASogABIAPt1qqU4opqQiMBgIARAbiWkAAI91pMhWo3lM9gZtxQTUG4ggAP7zeIfjNjvYPp8CoxC+vagLWBHgdNZwAAA=",
+        "tone": "light",
+        "thumb": "arcs/light-thumb.6a428cd734.webp",
+        "avif": {
+          "1280": "arcs/light-1280.1270695869.avif",
+          "1920": "arcs/light-1920.17ee363d5c.avif",
+          "2000": "arcs/light-2000.429ddada63.avif"
+        },
+        "webp": {
+          "1280": "arcs/light-1280.36e0dc87d3.webp",
+          "1920": "arcs/light-1920.41d6c5282a.webp",
+          "2000": "arcs/light-2000.bbe244eb7b.webp"
+        },
+        "source": "1:28beca99fbd1065f"
+      },
+      "dark": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#262a2b",
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQBACdASogABIAPt1cpkyopSOiMAgBEBuJaQAAW+s48d29OZlrk0mkoaT3icAA/vC7OymnB2M5HgIwkTI6optBEiY+SkRgIR/XHAAA",
+        "tone": "dark",
+        "thumb": "arcs/dark-thumb.1932d7798f.webp",
+        "avif": {
+          "1280": "arcs/dark-1280.af1c94c433.avif",
+          "1920": "arcs/dark-1920.0282993537.avif",
+          "2000": "arcs/dark-2000.1196cbb371.avif"
+        },
+        "webp": {
+          "1280": "arcs/dark-1280.1679da323e.webp",
+          "1920": "arcs/dark-1920.8a1ff218f0.webp",
+          "2000": "arcs/dark-2000.581a75ad18.webp"
+        },
+        "source": "1:60001e809d46afde"
+      }
+    },
+    {
+      "id": "peaks",
+      "name": "Peaks",
+      "category": "minimalist",
+      "light": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#d0d0d0",
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASogABIAPsVQn0ynpSKiN+gA8BiJaQAAiOb2U5GBUWHYgw77AAD+82p/h1RoBTePHebgG3LTUaqHri//K2avr81SUZQegAAA",
+        "tone": "light",
+        "thumb": "peaks/light-thumb.88af9032f4.webp",
+        "avif": {
+          "1280": "peaks/light-1280.b96839c40b.avif",
+          "1920": "peaks/light-1920.5c331eeb49.avif",
+          "2000": "peaks/light-2000.fc87e71f93.avif"
+        },
+        "webp": {
+          "1280": "peaks/light-1280.b3fcd865ed.webp",
+          "1920": "peaks/light-1920.4bb052bcb0.webp",
+          "2000": "peaks/light-2000.847886f7d9.webp"
+        },
+        "source": "1:d092ca5d811b8b6a"
+      },
+      "dark": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#222222",
+        "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAQAwCdASogABIAPt1cp06opKMiMBgIARAbiWkAAD47cAAA/u/CT8WkBVPoy2Oxu+EA2d+iNTiqy4AA",
+        "tone": "dark",
+        "thumb": "peaks/dark-thumb.a6eeb99baf.webp",
+        "avif": {
+          "1280": "peaks/dark-1280.ce579ed59e.avif",
+          "1920": "peaks/dark-1920.8ad5d3dc0d.avif",
+          "2000": "peaks/dark-2000.a9b7142d00.avif"
+        },
+        "webp": {
+          "1280": "peaks/dark-1280.c97e66d6fd.webp",
+          "1920": "peaks/dark-1920.84ceb1cc7b.webp",
+          "2000": "peaks/dark-2000.1af9597d0c.webp"
+        },
+        "source": "1:d3631b5e3ae7a80b"
+      }
+    },
+    {
+      "id": "rolling-hills",
+      "name": "Rolling Hills",
+      "category": "minimalist",
+      "light": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#d1d1d1",
+        "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASogABIAPsVQn0ynpKKiN+gA8BiJaQAArHDWLWGC2GAA/vBOp/GV/OCO29s+FsciIarMgWRHN/poFPz/NunzoIUAAAA=",
+        "tone": "light",
+        "thumb": "rolling-hills/light-thumb.f9e2c359f5.webp",
+        "avif": {
+          "1280": "rolling-hills/light-1280.1bf4bc7f8c.avif",
+          "1920": "rolling-hills/light-1920.f3cdf34bba.avif",
+          "2000": "rolling-hills/light-2000.e598ed8510.avif"
+        },
+        "webp": {
+          "1280": "rolling-hills/light-1280.1afd72c304.webp",
+          "1920": "rolling-hills/light-1920.89ec75f822.webp",
+          "2000": "rolling-hills/light-2000.20f961048a.webp"
+        },
+        "source": "1:daaa46bf87fc998d"
+      },
+      "dark": {
+        "width": 2000,
+        "height": 1116,
+        "color": "#222629",
+        "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASogABIAPt1iqU+opSOiKAqpEBuJaQDPZBWEkN0mFYAA/u97g9xcupfE4jk/Wl2YgP0FwVcSV0ZAAA==",
+        "tone": "dark",
+        "thumb": "rolling-hills/dark-thumb.b77da477e5.webp",
+        "avif": {
+          "1280": "rolling-hills/dark-1280.da9ea216ef.avif",
+          "1920": "rolling-hills/dark-1920.da1fa47aea.avif",
+          "2000": "rolling-hills/dark-2000.e0e54aff6a.avif"
+        },
+        "webp": {
+          "1280": "rolling-hills/dark-1280.36943271b2.webp",
+          "1920": "rolling-hills/dark-1920.5af66d878a.webp",
+          "2000": "rolling-hills/dark-2000.9baef1be7b.webp"
+        },
+        "source": "1:a882a6874f0614a0"
+      }
+    }
+  ]
+}

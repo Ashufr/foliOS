@@ -41,7 +41,7 @@ spring:
       genai:
         api-key: ${GEMINI_API_KEY}
         chat:
-          model: ${GEMINI_CHAT_MODEL:gemma-4-31b-it}
+          model: ${GEMINI_CHAT_MODEL:gemma-4-26b-a4b-it}
           temperature: 0.7
           # Hard backstop only; the prompt asks for under 50 words (~70 tokens). 300 leaves room for a requested longer answer.
           max-output-tokens: 300
@@ -87,9 +87,10 @@ folios:
   retrieval:
     facts-top-k: 5
     facts-threshold: 0.55
-    # At most one joke per answer, and only if it is on topic.
+    # At most one joke per answer. Lower threshold = jokes show up more often (0.6 was too strict:
+    # most questions got no joke at all). Raise it again if jokes start feeling off-topic.
     jokes-top-k: 1
-    jokes-threshold: 0.6
+    jokes-threshold: ${JOKES_THRESHOLD:0.45}
 
   chat:
     max-message-length: 500

@@ -8,10 +8,14 @@
  *     event: token  data: {"text": "..."}   a piece of the answer
  *     event: tired  data: {"text": "..."}   daily limit hit; whole reply, no model call
  *     event: error  data: {"text": "..."}   something failed; show the text
+ *     event: action data: {"type": "open", "target": "projects/bre"}   ask the OS to do something
+ *                                           (also "close" with a target, "start_tour" with a tour)
  *     event: done   data: {}               end of the reply
  *
  * Without NEXT_PUBLIC_API_URL the client runs a local mock so the UI works before the backend exists.
  */
+
+import type { OsAction } from "@/os/types";
 
 export type ChatRole = "user" | "assistant";
 export type ChatTurn = { role: ChatRole; content: string };
@@ -20,12 +24,28 @@ export type ChatHandlers = {
   onToken: (text: string) => void;
   onTired: (text: string) => void;
   onError: (text: string) => void;
+  /** Optional: OS commands sent by the backend (Tier 1/2 intents). Targets are validated by the OS. */
+  onAction?: (action: OsAction) => void;
 };
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const MAX_MESSAGE_LENGTH = 500;
 const FALLBACK_ERROR = "Arre baap re, something broke on my side. Try again in a bit?";
+
+/** Shown when the backend answers HTTP 429 (this visitor is asking too fast). One is picked at random. */
+const SLOW_DOWN_MESSAGES = [
+  "Sherdil needs a breather. Too many questions too fast; try again in a minute.",
+  "*pant pant* Arre baap re, slow down! My little paws can't type that fast. One minute, please.",
+  "Too many questions, too quickly. Sherdil is hiding under the desk for a minute. 🐶",
+  "Bas bas! Even Ashu's Kafka listeners get a break. Try again in a minute.",
+  "Sherdil's brain is buffering, like Harashish's YouTube channel. Give it a minute.",
+  "Whoa, easy! Sherdil answers one scary question at a time. Back in a minute.",
+  "*gulp* That's a lot of questions. Sherdil is catching his breath; ask again in a minute.",
+  "Rate limit reached. That's the fancy way of saying Sherdil needs a snack break. One minute!",
+];
+
+const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
 
 export async function streamChat(
   message: string,
@@ -49,7 +69,7 @@ export async function streamChat(
     return handlers.onError(FALLBACK_ERROR);
   }
 
-  if (res.status === 429) return handlers.onTired("Sherdil needs a breather. Too many questions too fast; try again in a minute.");
+  if (res.status === 429) return handlers.onTired(pick(SLOW_DOWN_MESSAGES));
   if (!res.ok || !res.body) return handlers.onError(FALLBACK_ERROR);
 
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -82,13 +102,25 @@ function dispatch(raw: string, h: ChatHandlers): boolean {
     if (line.startsWith("event:")) event = line.slice(6).trim();
     else if (line.startsWith("data:")) data.push(line.slice(5).replace(/^ /, ""));
   }
-  let text = "";
+  const rawData = data.join("\n");
+  let payload: unknown = null;
   try {
-    text = data.length ? (JSON.parse(data.join("\n")).text ?? "") : "";
+    payload = rawData ? JSON.parse(rawData) : null;
   } catch {
-    text = data.join("\n");
+    payload = null;
   }
+  const text =
+    payload && typeof payload === "object" && "text" in payload && typeof payload.text === "string"
+      ? payload.text
+      : rawData;
+
   switch (event) {
+    case "action": {
+      const action = parseAction(payload);
+      if (action) h.onAction?.(action);
+      else console.warn("[chat] ignoring malformed action event", rawData);
+      return false;
+    }
     case "token":
       h.onToken(text);
       return false;
@@ -103,6 +135,19 @@ function dispatch(raw: string, h: ChatHandlers): boolean {
     default:
       return false;
   }
+}
+
+/** Accepts only well-formed actions from the network; the OS then validates the target itself. */
+function parseAction(payload: unknown): OsAction | null {
+  if (!payload || typeof payload !== "object" || !("type" in payload)) return null;
+  const { type } = payload;
+  if ((type === "open" || type === "close") && "target" in payload && typeof payload.target === "string") {
+    return { type, target: payload.target };
+  }
+  if (type === "start_tour" && "tour" in payload && typeof payload.tour === "string") {
+    return { type, tour: payload.tour };
+  }
+  return null;
 }
 
 const MOCK_REPLIES = [

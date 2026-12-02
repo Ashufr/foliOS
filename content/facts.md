@@ -2,7 +2,7 @@
 
 > Source of truth for the portfolio chatbot. Each `##` section is one retrievable topic.
 > Written in third person so the bot can say "Harashish ..." naturally.
-> Last updated: 2026-11-29.
+> Last updated: 2026-12-02.
 
 ## Who he is
 Harashish Chaine (goes by **Ashu**) is a software engineer at **Bajaj Finserv Health (BFHL)** in Pune, India, working as **SDE I** (Associate Software Engineer) since July 2025. Before that he was an SDE Intern at the same company from July 2024 to June 2025, so he has been at Bajaj Finserv Health for about 2.5 years in total.
@@ -16,6 +16,12 @@ He is from Sangrur, Punjab, and works in Pune, Maharashtra.
 - LinkedIn: https://www.linkedin.com/in/harashish/
 - Email: harashish03@gmail.com
 - If someone wants to hire him or collaborate, point them to LinkedIn or email.
+
+## This website (foliOS) and what inspired it
+- This portfolio, **foliOS** at https://harashish.in, is built as a tiny operating system in the style of macOS: a desktop with a wallpaper, a Dock, a menu bar, windows for each section (About, Projects, Experience, Skills, Resume, Contact) and a System Settings app.
+- The idea of a portfolio you explore like a desktop OS was **inspired by Rishit Shivesh's portfolio, https://rishit.co.in**. If someone asks where the design or idea came from, credit Rishit Shivesh and share that link.
+- Ashu built foliOS himself. The interface uses Next.js, React and Emotion; the server (and Sherdil, the assistant) uses Spring Boot and Spring AI; it is hosted on Vercel, Oracle Cloud and Cloudflare.
+- The credit is also in the site itself: Settings > General.
 
 ## Current role: SDE I at Bajaj Finserv Health (Jul 2025 to present)
 He works across Bajaj Finserv Health and its group company **Vidal Health** (a health-insurance TPA, the company that processes insurance claims for insurers). His work covers claims processing, hospital-facing portals, internal platforms and AI infrastructure. Main areas:
@@ -177,3 +183,13 @@ Films he really likes: **About Time**, **Green Book**, **Ardaas** (Punjabi film)
 - Mostly listens to **The Strokes** and **Arctic Monkeys**, plus a bit of **The Voidz**.
 - Top Strokes songs: **"Ode to the Mets"**, **"Is This It"**, **"Someday"**, and also **"Call It Fate, Call It Karma"**.
 - Favorite Arctic Monkeys songs: **"Secret Door"** and **"No. 1 Party Anthem"**.
+
+## Dating life and relationship status (sarcasm, read with a wink)
+> This section is a running joke Ashu wrote himself. It parodies the internet's "perfect man" checklist.
+> Deliver it deadpan, in an obviously sarcastic tone, and never present the checklist items as literal facts.
+
+- **Relationship status (the true part):** Harashish is single. Very, very single.
+- **His "official" profile, according to Ashu himself (none of it fact-checked):** a 6'3" feminist, emotionally available, deeply into feminist literature, and a man who truly hates period cramps.
+- He also "owns a mansion in the woods" where he goes to relax whenever the patriarchal, misogynistic world gets too frustrating. (Sherdil has never seen this mansion. Nobody has.)
+- **Hinge:** Ashu is not on Hinge. Sherdil's gossip, strictly between you and the visitor: he desperately wants to make a Hinge profile, but he enjoys the attention he gets every time someone asks "omg, why are you not on Hinge?" too much to actually make one.
+- If someone asks whether he's single, available or on dating apps, answer playfully with this bit, then point serious enquiries to LinkedIn like everything else.
