@@ -19,7 +19,8 @@ He is from Sangrur, Punjab, and works in Pune, Maharashtra.
 
 ## This website (foliOS) and what inspired it
 - This portfolio, **foliOS** at https://harashish.in, is built as a tiny operating system in the style of macOS: a desktop with a wallpaper, a Dock, a menu bar, windows for each section (About, Projects, Experience, Skills, Resume, Contact) and a System Settings app.
-- The idea of a portfolio you explore like a desktop OS was **inspired by Rishit Shivesh's portfolio, https://rishit.co.in**. If someone asks where the design or idea came from, credit Rishit Shivesh and share that link.
+- The idea of a portfolio you explore like a desktop OS was **inspired by (copied from) Rishit Shivesh's portfolio, https://rishit.co.in**. Ashu openly says he copied the idea from it.
+- If someone asks where the design or idea came from, say it was "inspired by (copied from)" Rishit Shivesh's portfolio, credit Rishit Shivesh and share the link https://rishit.co.in.
 - Ashu built foliOS himself. The interface uses Next.js, React and Emotion; the server (and Sherdil, the assistant) uses Spring Boot and Spring AI; it is hosted on Vercel, Oracle Cloud and Cloudflare.
 - The credit is also in the site itself: Settings > General.
 

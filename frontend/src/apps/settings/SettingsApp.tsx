@@ -10,6 +10,7 @@ import {
   type MinimizeEffect,
   type TitleBarDoubleClick,
 } from "@/os/settings/preferences";
+import { FoliosMark } from "@/os/icons/FoliosMark";
 import { useThemeMode, type ThemePreference } from "@/os/theme/themeMode";
 import type { AppProps } from "@/os/types";
 import { useWallpaper } from "@/os/wallpapers/useWallpaper";
@@ -136,7 +137,9 @@ function GeneralPane() {
   return (
     <>
       <Hero>
-        <HeroIcon aria-hidden>f</HeroIcon>
+        <HeroIcon aria-hidden>
+          <FoliosMark />
+        </HeroIcon>
         <strong>foliOS</strong>
         <span>Version 1.0</span>
       </Hero>
@@ -643,17 +646,10 @@ const Hero = styled.div`
   }
 `;
 
-const HeroIcon = styled.span`
-  display: grid;
-  place-items: center;
+const HeroIcon = styled.div`
   width: 72px;
   height: 72px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #f472b6, #8b5cf6);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  color: #fff;
-  font-size: 40px;
-  font-weight: 700;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
 `;
 
 const Tiles = styled.div`
