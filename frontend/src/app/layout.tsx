@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 
-import { THEME_STORAGE_KEY } from "@/os/theme/constants";
+import { bootScript } from "@/os/wallpapers/boot";
+import { WALLPAPER_ORIGIN } from "@/os/wallpapers/wallpapers";
 import "./globals.css";
 import { Providers } from "./providers";
 
@@ -20,6 +22,13 @@ const mono = Geist_Mono({
   display: "swap",
 });
 
+/** Bolle Roteid (Fype Co.), the display face of the welcome greeting on the desktop. */
+const display = localFont({
+  src: "./fonts/bolle-roteid.otf",
+  variable: "--font-display",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Harashish Chaine · foliOS",
   description:
@@ -34,18 +43,24 @@ export const viewport: Viewport = {
 };
 
 /**
- * Applies the saved theme before the first paint so a dark-mode visitor never sees a white flash.
- * Kept tiny and dependency-free on purpose; it runs before React.
+ * Runs before the first paint: applies the saved theme (so a dark-mode visitor never sees a white flash)
+ * and starts loading the visitor's wallpaper. Tiny and dependency-free on purpose; it runs before React.
  */
-const themeBootScript = `try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const boot = bootScript();
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${mono.variable} ${display.variable}`}
+      suppressHydrationWarning
+    >
       <head>
+        {/* Open the connection to the image host while the HTML is still arriving. */}
+        <link rel="preconnect" href={WALLPAPER_ORIGIN} />
         {/* beforeInteractive: inlined into the server HTML and run before the page paints. */}
-        <Script id="folios-theme-boot" strategy="beforeInteractive">
-          {themeBootScript}
+        <Script id="folios-boot" strategy="beforeInteractive">
+          {boot}
         </Script>
       </head>
       <body>

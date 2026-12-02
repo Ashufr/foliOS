@@ -12,6 +12,14 @@ import {
 } from "@/os/settings/preferences";
 import { useThemeMode, type ThemePreference } from "@/os/theme/themeMode";
 import type { AppProps } from "@/os/types";
+import { useWallpaper } from "@/os/wallpapers/useWallpaper";
+import {
+  WALLPAPER_CATEGORIES,
+  WALLPAPERS,
+  wallpaperUrl,
+  type Wallpaper,
+  type WallpaperVariant,
+} from "@/os/wallpapers/wallpapers";
 
 import { Footnote, PopUp, Row, Section, Slider, Switch } from "./form";
 import { SETTINGS_PANES, type SettingsPaneId } from "./panes";
@@ -22,12 +30,16 @@ import { SETTINGS_PANES, type SettingsPaneId } from "./panes";
  * and Sherdil can open one directly. Wording follows macOS wherever there's a macOS equivalent.
  */
 export default function SettingsApp({ itemId, onSelectItem }: AppProps) {
-  const pane = SETTINGS_PANES.find((candidate) => candidate.id === itemId) ?? SETTINGS_PANES[0];
+  const pane =
+    SETTINGS_PANES.find((candidate) => candidate.id === itemId) ??
+    SETTINGS_PANES[0];
   const [query, setQuery] = useState("");
   const search = query.trim().toLowerCase();
   const visible = search
     ? SETTINGS_PANES.filter((entry) =>
-        [entry.title, ...entry.aliases].some((text) => text.toLowerCase().includes(search)),
+        [entry.title, ...entry.aliases].some((text) =>
+          text.toLowerCase().includes(search),
+        ),
       )
     : SETTINGS_PANES;
 
@@ -86,6 +98,8 @@ function PaneBody({ pane }: { pane: SettingsPaneId }) {
       return <AppearancePane />;
     case "dock":
       return <DockPane />;
+    case "wallpaper":
+      return <WallpaperPane />;
   }
 }
 
@@ -116,7 +130,8 @@ function GeneralPane() {
         ))}
       </Section>
       <Footnote>
-        foliOS is a portfolio, not an operating system. Its look is inspired by macOS; it is not affiliated with Apple.
+        foliOS is a portfolio, not an operating system. Its look is inspired by
+        macOS; it is not affiliated with Apple.
       </Footnote>
     </>
   );
@@ -138,7 +153,13 @@ function AppearancePane() {
       <Row label="Appearance">
         <Tiles role="radiogroup" aria-label="Appearance">
           {APPEARANCES.map(({ value, label }) => (
-            <Tile key={value} type="button" role="radio" aria-checked={preference === value} onClick={() => setMode(value)}>
+            <Tile
+              key={value}
+              type="button"
+              role="radio"
+              aria-checked={preference === value}
+              onClick={() => setMode(value)}
+            >
               <TilePreview data-look={value} aria-hidden>
                 <span />
               </TilePreview>
@@ -170,16 +191,29 @@ const TITLE_BAR_ACTIONS: { value: TitleBarDoubleClick; label: string }[] = [
  */
 const MAGNIFICATION_STEPS = 100;
 const magnifiedSizeAt = (position: number) =>
-  Math.round(DOCK_MAGNIFIED_SIZE.min + ((DOCK_MAGNIFIED_SIZE.max - DOCK_MAGNIFIED_SIZE.min) * position) / MAGNIFICATION_STEPS);
+  Math.round(
+    DOCK_MAGNIFIED_SIZE.min +
+      ((DOCK_MAGNIFIED_SIZE.max - DOCK_MAGNIFIED_SIZE.min) * position) /
+        MAGNIFICATION_STEPS,
+  );
 const positionOfSize = (size: number) =>
-  Math.max(1, Math.round(((size - DOCK_MAGNIFIED_SIZE.min) / (DOCK_MAGNIFIED_SIZE.max - DOCK_MAGNIFIED_SIZE.min)) * MAGNIFICATION_STEPS));
+  Math.max(
+    1,
+    Math.round(
+      ((size - DOCK_MAGNIFIED_SIZE.min) /
+        (DOCK_MAGNIFIED_SIZE.max - DOCK_MAGNIFIED_SIZE.min)) *
+        MAGNIFICATION_STEPS,
+    ),
+  );
 
 function DockPane() {
   const [iconSize, setIconSize] = usePreference("dockIconSize");
   const [magnification, setMagnification] = usePreference("dockMagnification");
   const [magnifiedSize, setMagnifiedSize] = usePreference("dockMagnifiedSize");
   const [minimizeEffect, setMinimizeEffect] = usePreference("minimizeEffect");
-  const [titleBarAction, setTitleBarAction] = usePreference("titleBarDoubleClick");
+  const [titleBarAction, setTitleBarAction] = usePreference(
+    "titleBarDoubleClick",
+  );
   const [intoAppIcon, setIntoAppIcon] = usePreference("minimizeIntoAppIcon");
   const [animateOpening, setAnimateOpening] = usePreference("animateOpening");
   const [showIndicators, setShowIndicators] = usePreference("showIndicators");
@@ -219,7 +253,12 @@ function DockPane() {
         />
       </Row>
       <Row label="Minimize windows using">
-        <PopUp label="Minimize windows using" value={minimizeEffect} options={MINIMIZE_EFFECTS} onChange={setMinimizeEffect} />
+        <PopUp
+          label="Minimize windows using"
+          value={minimizeEffect}
+          options={MINIMIZE_EFFECTS}
+          onChange={setMinimizeEffect}
+        />
       </Row>
       <Row label="Double-click a window’s title bar to">
         <PopUp
@@ -230,22 +269,148 @@ function DockPane() {
         />
       </Row>
       <Row label="Minimize windows into application icon">
-        <Switch label="Minimize windows into application icon" checked={intoAppIcon} onChange={setIntoAppIcon} />
+        <Switch
+          label="Minimize windows into application icon"
+          checked={intoAppIcon}
+          onChange={setIntoAppIcon}
+        />
       </Row>
       <Row label="Animate opening applications">
-        <Switch label="Animate opening applications" checked={animateOpening} onChange={setAnimateOpening} />
+        <Switch
+          label="Animate opening applications"
+          checked={animateOpening}
+          onChange={setAnimateOpening}
+        />
       </Row>
       <Row label="Show indicators for open applications">
-        <Switch label="Show indicators for open applications" checked={showIndicators} onChange={setShowIndicators} />
+        <Switch
+          label="Show indicators for open applications"
+          checked={showIndicators}
+          onChange={setShowIndicators}
+        />
       </Row>
     </Section>
+  );
+}
+
+/* ---------- Wallpaper ---------- */
+
+const WALLPAPER_VARIANTS: { value: WallpaperVariant; label: string }[] = [
+  { value: "auto", label: "Automatic" },
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+];
+
+/**
+ * The current wallpaper on top (with its Automatic / Light / Dark choice when it's a pair), then each
+ * category as a grid of thumbnails, as in macOS System Settings > Wallpaper.
+ */
+function WallpaperPane() {
+  const { wallpaper, variant, image, setWallpaper, setVariant } =
+    useWallpaper();
+  const pair = Boolean(wallpaper.dark);
+  return (
+    <>
+      <Section
+        footer={
+          pair
+            ? "Automatic shows the light image in Light mode and the dark one in Dark mode."
+            : "This wallpaper looks the same in light and dark mode."
+        }
+      >
+        <CurrentWallpaper>
+          <CurrentPreview src={wallpaperUrl(image.thumb)} alt="" />
+          <div>
+            <strong>{wallpaper.name}</strong>
+            <span>{pair ? "Light and dark" : "Single image"}</span>
+          </div>
+        </CurrentWallpaper>
+        <Row label="Appearance" disabled={!pair}>
+          <PopUp
+            label="Wallpaper appearance"
+            value={pair ? variant : "auto"}
+            options={WALLPAPER_VARIANTS}
+            onChange={setVariant}
+          />
+        </Row>
+      </Section>
+
+      {WALLPAPER_CATEGORIES.map((category) => {
+        const items = WALLPAPERS.filter(
+          (entry) => entry.category === category.id,
+        );
+        if (!items.length) return null;
+        return (
+          <Category key={category.id} aria-label={category.title}>
+            <h4>{category.title}</h4>
+            <ThumbGrid>
+              {items.map((entry) => (
+                <WallpaperThumb
+                  key={entry.id}
+                  wallpaper={entry}
+                  selected={entry.id === wallpaper.id}
+                  onSelect={() => setWallpaper(entry.id)}
+                />
+              ))}
+            </ThumbGrid>
+          </Category>
+        );
+      })}
+    </>
+  );
+}
+
+/** A pair shows its light image on the left half and its dark one on the right, as macOS does. */
+function WallpaperThumb({
+  wallpaper,
+  selected,
+  onSelect,
+}: {
+  wallpaper: Wallpaper;
+  selected: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <Thumb
+      type="button"
+      aria-pressed={selected}
+      aria-label={wallpaper.name}
+      title={wallpaper.name}
+      onClick={onSelect}
+    >
+      {/* eslint-disable @next/next/no-img-element -- 480 px thumbnails already made by the wallpaper script */}
+      <img
+        src={wallpaperUrl(wallpaper.light.thumb)}
+        alt=""
+        loading="lazy"
+        draggable={false}
+      />
+      {wallpaper.dark && (
+        <img
+          data-half
+          src={wallpaperUrl(wallpaper.dark.thumb)}
+          alt=""
+          loading="lazy"
+          draggable={false}
+        />
+      )}
+      {/* eslint-enable @next/next/no-img-element */}
+    </Thumb>
   );
 }
 
 /* ---------- Sidebar symbols (white, on the coloured tiles) ---------- */
 
 const symbol = (children: ReactNode) => (
-  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round">
+  <svg
+    viewBox="0 0 16 16"
+    width="13"
+    height="13"
+    fill="none"
+    stroke="#fff"
+    strokeWidth="1.4"
+    strokeLinecap="round"
+  >
     {children}
   </svg>
 );
@@ -269,11 +434,26 @@ const PANE_SYMBOLS: Record<SettingsPaneId, ReactNode> = {
       <path d="M4.2 11h7.6" strokeWidth="2" />
     </>,
   ),
+  wallpaper: symbol(
+    <>
+      <rect x="1.8" y="2.6" width="12.4" height="10.8" rx="1.6" />
+      <path d="m2.4 12 3.8-4 2.8 2.8 1.8-1.8 3 3" strokeLinejoin="round" />
+      <circle cx="10.8" cy="5.6" r="1.1" fill="#fff" stroke="none" />
+    </>,
+  ),
 };
 
 function SearchIcon() {
   return (
-    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+    <svg
+      viewBox="0 0 16 16"
+      width="12"
+      height="12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden
+    >
       <circle cx="7" cy="7" r="4.5" />
       <path d="m10.4 10.4 3.6 3.6" strokeLinecap="round" />
     </svg>
@@ -514,5 +694,89 @@ const TilePreview = styled.span`
   }
   ${Tile}[aria-checked="true"] & {
     outline-color: ${({ theme }) => theme.color.selection};
+  }
+`;
+
+const CurrentWallpaper = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  strong {
+    font-size: 13px;
+    font-weight: 600;
+  }
+  span {
+    color: ${({ theme }) => theme.color.textMuted};
+    font-size: 11px;
+  }
+`;
+
+const CurrentPreview = styled.img`
+  flex: none;
+  width: 128px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.2),
+    0 1px 3px rgba(0, 0, 0, 0.15);
+`;
+
+const Category = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  h4 {
+    margin: 0;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+`;
+
+const ThumbGrid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 12px;
+  padding: 0 2px;
+`;
+
+/* Selected: the system-blue ring macOS draws around the chosen wallpaper. */
+const Thumb = styled.button`
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 7px;
+  background: ${({ theme }) => theme.color.surfaceSunken};
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  cursor: default;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  img[data-half] {
+    clip-path: inset(0 0 0 50%);
+  }
+  &[aria-pressed="true"] {
+    outline-color: ${({ theme }) => theme.color.selection};
+  }
+  &:focus-visible {
+    outline-color: ${({ theme }) => theme.color.focus};
   }
 `;

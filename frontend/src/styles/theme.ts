@@ -58,6 +58,9 @@ export const theme = {
      */
     sans: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro', var(--font-inter), 'Segoe UI', system-ui, sans-serif",
     mono: "ui-monospace, 'SF Mono', var(--font-geist-mono), Menlo, Consolas, monospace",
+    /** Display face for the desktop greeting: Bolle Roteid (self-hosted, src/app/fonts). */
+    display:
+      "var(--font-display), 'Trajan Pro', Georgia, 'Times New Roman', serif",
   },
   /** macOS type sizes: 13 pt body, 11 pt small. */
   fontSize: {

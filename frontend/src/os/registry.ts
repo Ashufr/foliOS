@@ -3,8 +3,6 @@ import { projects } from "@/data/profile";
 
 import type { AppDefinition, AppId, AppItem } from "./types";
 
-/** App icons live in public/os/icons/<app-id>.png (see docs/ASSETS.md). */
-const appIcon = (id: string) => `/os/icons/${id}.png`;
 
 /**
  * The single catalogue of everything foliOS can open. The Apps launcher, dock, window manager, Sherdil's
@@ -13,7 +11,6 @@ const appIcon = (id: string) => `/os/icons/${id}.png`;
 export const APPS: readonly AppDefinition[] = [
   {
     id: "apps",
-    icon: appIcon("apps"),
     title: "Apps",
     description: "Every app in foliOS, in one place.",
     glyph: "🔳",
@@ -26,7 +23,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "about",
-    icon: appIcon("about"),
     title: "About Ashu",
     description: "Who Harashish (Ashu) is, in one window.",
     glyph: "👋",
@@ -39,7 +35,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "projects",
-    icon: appIcon("projects"),
     title: "Projects",
     description: "What he has built at work: rule engines, portals, AI infrastructure.",
     glyph: "🗂️",
@@ -57,7 +52,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "experience",
-    icon: appIcon("experience"),
     title: "Experience",
     description: "Roles, timeline, awards and education.",
     glyph: "🧭",
@@ -70,7 +64,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "skills",
-    icon: appIcon("skills"),
     title: "Skills",
     description: "Languages, frameworks and tools he works with.",
     glyph: "🧩",
@@ -83,7 +76,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "resume",
-    icon: appIcon("resume"),
     title: "Resume",
     description: "His resume, to view or download.",
     glyph: "📄",
@@ -96,7 +88,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "contact",
-    icon: appIcon("contact"),
     title: "Contact",
     description: "Email, LinkedIn and how to reach him.",
     glyph: "✉️",
@@ -109,7 +100,6 @@ export const APPS: readonly AppDefinition[] = [
   },
   {
     id: "settings",
-    icon: appIcon("settings"),
     title: "Settings",
     description: "Appearance, Dock behaviour, and what foliOS is built with.",
     glyph: "⚙️",

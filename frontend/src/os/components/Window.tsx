@@ -2,6 +2,7 @@
 
 import styled from "@emotion/styled";
 import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 
 import { theme } from "@/styles/theme";
 
@@ -14,6 +15,7 @@ import {
   animateMinimize,
   animateOpen,
   animateRestore,
+  animateZoom,
   closeDockSlot,
   dockLandingRect,
   dockTargetRect,
@@ -67,6 +69,22 @@ export function Window({ app, children }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Zoom / full screen: glide from the previous frame to the new one instead of jumping. The frame
+  // before the change is remembered by the effect below, which runs after this one on every render.
+  const lastBounds = useRef(bounds);
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const from = lastBounds.current;
+    const unchanged =
+      from.x === bounds.x && from.y === bounds.y && from.width === bounds.width && from.height === bounds.height;
+    if (frame && !minimized && !unchanged) void animateZoom(frame, from, bounds, fullscreen);
+    // Only zooming animates; drags and resizes already move the window live.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fullscreen]);
+  useLayoutEffect(() => {
+    lastBounds.current = bounds;
+  });
+
   // Restore from the Dock: rise out of the Dock slot (the genie backwards) while the Dock closes the
   // emptied slot behind it, then give the slot up.
   useLayoutEffect(() => {
@@ -88,7 +106,9 @@ export function Window({ app, children }: Props) {
     if (busy.current || !frame) return;
     busy.current = true;
     await animation(frame);
-    commit();
+    // Apply the hide (or removal) to the DOM right now, not on React's next render: the animation's
+    // final frame is cleared next, and a frame painted in between would flash the window back in place.
+    flushSync(commit);
     // Clear the finished animation's final frame, so a restored window renders at its real position.
     frame.getAnimations().forEach((running) => running.cancel());
     busy.current = false;
