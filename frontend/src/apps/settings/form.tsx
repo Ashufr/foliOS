@@ -3,6 +3,8 @@
 import styled from "@emotion/styled";
 import type { CSSProperties, ReactNode } from "react";
 
+import { PopUpButton } from "@/os/components/PopUpButton";
+
 /**
  * macOS System Settings form controls: grouped inset sections, label-left / control-right rows with
  * hairline separators, sliders with their scale labels underneath, small switches and pop-up buttons.
@@ -79,28 +81,8 @@ export function Switch({ label, checked, onChange }: { label: string; checked: b
   return <SwitchButton type="button" role="switch" aria-label={label} aria-checked={checked} onClick={() => onChange(!checked)} />;
 }
 
-/** A pop-up button: the current choice with the up/down chevrons, opening the system menu. */
-export function PopUp<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; label: string }[];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <Select aria-label={label} value={value} onChange={(event) => onChange(event.currentTarget.value as T)}>
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.label}
-        </option>
-      ))}
-    </Select>
-  );
-}
+/** A pop-up button (the current choice with up/down chevrons, opening a macOS menu). */
+export const PopUp = PopUpButton;
 
 const SectionBox = styled.section`
   display: flex;
@@ -284,33 +266,5 @@ const SwitchButton = styled.button`
   &:focus-visible {
     outline: 3px solid ${({ theme }) => theme.color.focus};
     outline-offset: 1px;
-  }
-`;
-
-/* Borderless pop-up button with the up/down chevrons, right-aligned like macOS Settings. */
-const Select = styled.select`
-  max-width: 220px;
-  padding: 2px 20px 2px 8px;
-  border: 0;
-  border-radius: 6px;
-  background-color: transparent;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='12' viewBox='0 0 8 12' fill='none' stroke='%23888' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 4.5 4 2l2.5 2.5M1.5 7.5 4 10l2.5-2.5'/%3E%3C/svg%3E");
-  background-position: right 6px center;
-  background-repeat: no-repeat;
-  color: ${({ theme }) => theme.color.text};
-  font: inherit;
-  font-size: 13px;
-  text-align: right;
-  text-align-last: right;
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: default;
-
-  &:hover {
-    background-color: rgba(120, 120, 128, 0.14);
-  }
-  &:focus-visible {
-    outline: 3px solid ${({ theme }) => theme.color.focus};
-    outline-offset: 0;
   }
 `;

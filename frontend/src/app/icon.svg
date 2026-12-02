@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- foliOS mark: the gold gem from the desktop greeting on a royal-navy tile. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4aa6"/>
+      <stop offset="1" stop-color="#151b45"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7a3"/>
+      <stop offset="1" stop-color="#d09a32"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
+  <path transform="translate(10 10) scale(2.75)" d="M8 0.8 10 6l5.2 2L10 10l-2 5.2L6 10 0.8 8 6 6Z" fill="url(#gold)"/>
+</svg>

@@ -1,32 +1,30 @@
-# foliOS assets
+Originals go in `wallpapers/<category>/` (not `public/`, so they never ship with the site):
+`wallpapers/landscapes/` and `wallpapers/minimalist/` for now.
 
-Every visual asset foliOS uses, where it goes, and its format. Drop a file at the listed path and it
-appears automatically; until then each slot shows a built-in fallback (tinted tile, ✦ mark, gradient).
+- A pair: `{name}-light.webp` + `{name}-dark.webp`. A single image for both modes: `{name}.webp`.
+- `{name}` is lowercase kebab-case and describes the image; it becomes the id and the display name
+  (`rolling-hills` → "Rolling Hills"). JPEG, PNG, WebP, AVIF or TIFF, ideally 3840×2160 or larger.
+- Then run `npm run wallpapers`: it makes the sizes, uploads them to R2 (`img.harashish.in`) and updates
+  `src/os/wallpapers/wallpapers.json`. Commit the originals and the JSON. Unchanged images are skipped.
+- A new category also needs adding to `CATEGORIES` in `scripts/wallpapers.mjs` and
+  `WALLPAPER_CATEGORIES` in `src/os/wallpapers/wallpapers.ts`.
 
-> **Licensing:** Apple's own icons, wallpapers, logo, SF fonts and system sounds are Apple's property.
-> Use original artwork or icons you have a licence for, designed *in the style of* macOS.
-
-## 1. Brand
-
-| Asset | Path | Format | Notes |
-|---|---|---|---|
-| Menu bar logo | `public/os/brand/folios-logo.svg` | SVG, single colour, square viewBox (16×16 grid) | Sits where macOS shows its logo. Solid shape, no gradients; shown at 15 px |
-| Favicon | `src/app/icon.svg` (or `icon.png` 512×512) | SVG or PNG | Browser tab icon (Next.js picks it up automatically) |
-| Apple touch icon | `src/app/apple-icon.png` | PNG 180×180 | iPhone home-screen bookmark |
-| Social preview | `src/app/opengraph-image.png` | PNG 1200×630 | Link previews (LinkedIn, WhatsApp, Slack) |
-
-## 2. Wallpapers
-
-| Asset | Path | Format |
+| Wallpaper | Category | Size now |
 |---|---|---|
-| Wallpaper, light mode | `public/os/wallpapers/wallpaper-light.webp` | WebP, 3840×2400 (16:10), ≤ 600 KB |
-| Wallpaper, dark mode | `public/os/wallpapers/wallpaper-dark.webp` | WebP, 3840×2400 (16:10), ≤ 600 KB |
-| Phone wallpaper (optional) | `public/os/wallpapers/wallpaper-mobile-{light,dark}.webp` | WebP, 1290×2796 |
+| Sandstone (default) | landscapes | 3840×2160 |
+| Rolling Hills | minimalist | 2000×1116 |
+| Arcs | minimalist | 2000×1116 |
+| Peaks | minimalist | 2000×1116 |
 
 Keep the top 24 px and the bottom ~90 px calm (no busy detail): the transparent menu bar and the
 glass Dock sit there and need contrast.
 
 ## 3. App icons
+
+**Phase 1 icons are drawn in code** (`src/os/icons/appArt.tsx`): one shared palette, a vertical
+gradient tile per app and a layered symbol on top, so no image files are needed. A finished PNG can
+still replace any of them: add it below and set `icon: "/os/icons/<app-id>.png"` on the app in
+`src/os/registry.ts`. Without that line nothing is requested, so missing files cause no 404s.
 
 **Spec (all app icons):** 1024×1024 PNG with transparency, sRGB or Display P3. Draw the icon as an
 **824×824 rounded square ("squircle") centred on the 1024 canvas** (Apple's macOS icon template),

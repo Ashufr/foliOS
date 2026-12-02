@@ -62,11 +62,14 @@ export type AppDefinition = {
   title: string;
   /** Short line describing the app: used by Spotlight, tooltips and Sherdil. */
   description: string;
-  /** Icon image (1024×1024, macOS rounded-square shape) under public/. Falls back to `glyph` until it exists. */
-  icon: string;
-  /** Glyph shown on the fallback tile while the icon image is missing. */
+  /**
+   * Optional finished icon image (1024×1024, macOS rounded-square shape) under public/. Without it the
+   * icon is drawn in code (os/icons/appArt), or as `glyph` on `tint` for apps without drawn art.
+   */
+  icon?: string;
+  /** Glyph shown on the tile for apps without drawn art. */
   glyph: string;
-  /** Gradient behind the glyph. */
+  /** Tile gradient for apps without a palette tile in os/icons/appArt. */
   tint: string;
   /** Other names people use for this app (intent matching). */
   aliases: readonly string[];

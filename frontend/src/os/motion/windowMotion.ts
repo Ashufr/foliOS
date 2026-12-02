@@ -169,6 +169,27 @@ export function animateOpen(element: HTMLElement, bounds: Bounds): Promise<void>
   );
 }
 
+/**
+ * Zoom (maximize / un-maximize, or switching to the full-screen phone layout): the window glides and
+ * resizes from its old frame to its new one, and its corners square off (or round back) as it goes.
+ */
+export function animateZoom(element: HTMLElement, from: Bounds, to: Bounds, toFullscreen: boolean): Promise<void> {
+  if (prefersReducedMotion()) return Promise.resolve();
+  const rounded = theme.radius.window;
+  const frame = (bounds: Bounds, radius: string): Keyframe => ({
+    transform: translate(bounds.x, bounds.y),
+    width: `${bounds.width}px`,
+    height: `${bounds.height}px`,
+    borderRadius: radius,
+  });
+  return run(
+    element.animate(
+      [frame(from, toFullscreen ? rounded : "0px"), frame(to, toFullscreen ? "0px" : rounded)],
+      { duration: 300, easing: EASE_OUT },
+    ),
+  );
+}
+
 /** Closing window: shrinks a little and fades out. Resolve, then remove the window. */
 export function animateClose(element: HTMLElement, bounds: Bounds): Promise<void> {
   if (prefersReducedMotion()) return Promise.resolve();
