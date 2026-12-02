@@ -17,6 +17,7 @@ const SUGGESTIONS = [
   "What does Harashish work on?",
   "Show me his projects",
   "Does Ashu play any sports?",
+  "Where did Ashu get the idea for this site?",
 ];
 
 const GREETING =

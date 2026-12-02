@@ -105,9 +105,27 @@ function PaneBody({ pane }: { pane: SettingsPaneId }) {
 
 /* ---------- General (About) ---------- */
 
-const ABOUT: [string, string][] = [
+/* Declared before ABOUT, which renders it at module load. */const InlineLink = styled.a`
+  color: ${({ theme }) => theme.color.selection};
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+/** The site whose desktop-OS portfolio idea inspired foliOS. */
+const INSPIRATION = { name: "Rishit Shivesh", href: "https://rishit.co.in" };
+
+const ABOUT: [string, ReactNode][] = [
   ["Name", "foliOS"],
   ["Made by", "Harashish Chaine"],
+  [
+    "Inspired by",
+    <InlineLink key="inspiration" href={INSPIRATION.href} target="_blank" rel="noopener noreferrer">
+      {INSPIRATION.name}
+    </InlineLink>,
+  ],
   ["Interface", "Next.js, React, Emotion"],
   ["Server", "Spring Boot, Spring AI"],
   ["Assistant", "Sherdil, powered by Gemma"],

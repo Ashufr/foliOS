@@ -16,6 +16,14 @@ export const SETTINGS_PANES = [
       "how was this built",
       "built with",
       "version",
+      // The credit for the idea (also in content/facts.md, so Sherdil can answer questions about it).
+      "credits",
+      "inspiration",
+      "inspired by",
+      "site inspiration",
+      "rishit",
+      "rishit shivesh",
+      "rishit portfolio",
     ],
   },
   {

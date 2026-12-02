@@ -18,6 +18,9 @@ describe("matchCommand (Tier 0 intents)", () => {
     ["open ai gateway", "projects/ai-gateway"],
     ["open Ashu's resume!", "resume"],
     ["launch skills", "skills"],
+    ["show credits", "settings/general"],
+    ["open inspiration", "settings/general"],
+    ["show rishit's portfolio", "settings/general"],
   ])("opens the right thing for %j", (message, expected) => {
     expect(target(message)).toBe(expected);
   });
@@ -58,6 +61,8 @@ describe("matchCommand (Tier 0 intents)", () => {
     ["is he good at volleyball and chess and football"],
     ["open the terminal"],
     ["his tour of the office was fun"],
+    ["what inspired this site?"],
+    ["who is rishit shivesh"],
     [""],
   ])("leaves questions and unknown things to the model: %j", (message) => {
     expect(matchCommand(message, CATALOG)).toBeNull();
