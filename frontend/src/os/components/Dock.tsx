@@ -70,7 +70,12 @@ export function Dock() {
     <Shelf
       aria-label="Dock"
       // The resting icon size is a visitor setting; every size below derives from this variable.
-      style={{ "--dock-icon-size": `${iconSize}px` } as CSSProperties}
+      style={
+        {
+          "--dock-icon-pref": `${iconSize}px`,
+          "--dock-count": DOCK_APPS.length + docked.length,
+        } as CSSProperties
+      }
       onPointerMove={magnify.onPointerMove} onPointerLeave={magnify.onPointerLeave}>
       <Items>
         {DOCK_APPS.map((app) => {
@@ -148,11 +153,21 @@ const Shelf = styled.nav`
     ${({ theme }) => theme.shadow.glass};
   backdrop-filter: ${({ theme }) => theme.glassFilter};
   -webkit-backdrop-filter: ${({ theme }) => theme.glassFilter};
+  /* The visitor's icon size (Settings > Desktop & Dock). */
+  --dock-icon-size: var(--dock-icon-pref);
 
   ${media.compact} {
     right: 8px;
     left: 8px;
     translate: none;
+    /*
+     * Phones: shrink the icons so every one fits the screen (screen minus the 8px margins, the 8px padding
+     * and the 4px gaps, shared by --dock-count tiles). Scrolls only if that ever falls short.
+     */
+    --dock-icon-size: min(
+      var(--dock-icon-pref),
+      calc((100vw - 40px - (var(--dock-count) - 1) * 4px) / var(--dock-count))
+    );
     overflow-x: auto;
   }
 `;

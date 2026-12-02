@@ -1,6 +1,8 @@
 "use client";
 
 import styled from "@emotion/styled";
+
+import { media } from "@/styles/theme";
 import { useState, type ReactNode } from "react";
 
 import {
@@ -10,6 +12,7 @@ import {
   type MinimizeEffect,
   type TitleBarDoubleClick,
 } from "@/os/settings/preferences";
+import { useViewport } from "@/os/hooks/useViewport";
 import { FoliosMark } from "@/os/icons/FoliosMark";
 import { useThemeMode, type ThemePreference } from "@/os/theme/themeMode";
 import type { AppProps } from "@/os/types";
@@ -29,12 +32,22 @@ import { SETTINGS_PANES, type SettingsPaneId } from "./panes";
  * macOS System Settings: a floating sidebar (with search) holding the traffic lights, and the selected
  * pane on the right under a toolbar title. The pane is the window's item, so the menu bar, deep links
  * and Sherdil can open one directly. Wording follows macOS wherever there's a macOS equivalent.
+ *
+ * On phones there's no room for both columns, so it works like iPhone Settings: the list of panes
+ * first, then the chosen pane full-width with a back button. A deep link opens straight to its pane.
  */
 export default function SettingsApp({ itemId, onSelectItem }: AppProps) {
   const pane =
     SETTINGS_PANES.find((candidate) => candidate.id === itemId) ??
     SETTINGS_PANES[0];
   const [query, setQuery] = useState("");
+  const { compact } = useViewport();
+  const [showList, setShowList] = useState(!itemId);
+  const view = !compact ? "both" : showList ? "list" : "pane";
+  const choose = (id: SettingsPaneId) => {
+    setShowList(false);
+    onSelectItem(id);
+  };
   const search = query.trim().toLowerCase();
   const visible = search
     ? SETTINGS_PANES.filter((entry) =>
@@ -45,7 +58,7 @@ export default function SettingsApp({ itemId, onSelectItem }: AppProps) {
     : SETTINGS_PANES;
 
   return (
-    <Layout>
+    <Layout data-view={view}>
       <Sidebar aria-label="Settings">
         <SearchField>
           <SearchIcon />
@@ -63,7 +76,7 @@ export default function SettingsApp({ itemId, onSelectItem }: AppProps) {
               <SidebarButton
                 type="button"
                 aria-current={entry.id === pane.id ? "page" : undefined}
-                onClick={() => onSelectItem(entry.id)}
+                onClick={() => choose(entry.id)}
               >
                 <PaneIcon style={{ background: entry.tint }} aria-hidden>
                   {PANE_SYMBOLS[entry.id]}
@@ -77,10 +90,16 @@ export default function SettingsApp({ itemId, onSelectItem }: AppProps) {
 
       <Main>
         <Toolbar>
-          <NavChevrons aria-hidden>
-            <span>‹</span>
-            <span>›</span>
-          </NavChevrons>
+          {view === "pane" ? (
+            <BackButton type="button" onClick={() => setShowList(true)}>
+              ‹ Settings
+            </BackButton>
+          ) : (
+            <NavChevrons aria-hidden>
+              <span>‹</span>
+              <span>›</span>
+            </NavChevrons>
+          )}
           <ToolbarTitle>{pane.title}</ToolbarTitle>
         </Toolbar>
         <Content>
@@ -489,6 +508,18 @@ const Layout = styled.div`
   height: 100%;
   color: ${({ theme }) => theme.color.text};
   font-size: 13px;
+
+  /* Phones: one column at a time (see data-view). */
+  ${media.compact} {
+    grid-template-columns: 1fr;
+  }
+  &[data-view="list"] > :last-child,
+  &[data-view="pane"] > :first-child {
+    display: none;
+  }
+  &[data-view="list"] > nav {
+    margin-right: 8px;
+  }
 `;
 
 /* Tahoe's floating sidebar: an inset rounded panel; the traffic lights sit in its top strip. */
@@ -594,6 +625,33 @@ const Toolbar = styled.div`
   gap: 14px;
   height: ${({ theme }) => theme.layout.unifiedToolbarHeight}px;
   padding: 0 20px;
+
+  /*
+   * Phones, inside a pane: the window's title strip (traffic lights, drag area) covers this whole row
+   * and takes every tap, so the back button and title get a row of their own below it: back on the
+   * left and the title centred, like an iPhone navigation bar.
+   */
+  [data-view="pane"] & {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    height: auto;
+    padding: ${({ theme }) => theme.layout.unifiedToolbarHeight}px 16px 6px;
+  }
+`;
+
+/* Phones: back to the list of panes. */
+const BackButton = styled.button`
+  justify-self: start;
+  margin-left: -4px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: ${({ theme }) => theme.color.selection};
+  font: inherit;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
 `;
 
 const NavChevrons = styled.span`
@@ -612,6 +670,12 @@ const ToolbarTitle = styled.h3`
   font-weight: 700;
   white-space: nowrap;
   text-overflow: ellipsis;
+
+  /* Phones: centred between the back button and an empty column, as in iOS. */
+  [data-view="pane"] & {
+    font-size: 17px;
+    text-align: center;
+  }
 `;
 
 const Content = styled.div`

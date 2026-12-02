@@ -20,11 +20,15 @@ const clockParts = new Intl.DateTimeFormat("en-IN", {
   hour12: true,
 });
 
-/** macOS menu bar clock format: "Tue 1 Dec  11:17 PM" (in Ashu's time zone, IST). */
-function formatClock(time: number): string {
+/** macOS menu bar clock format: "Tue 1 Dec" and "11:17 PM" (in Ashu's time zone, IST). */
+function formatClock(time: number): { date: string; time: string } {
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     clockParts.formatToParts(time).find((entry) => entry.type === type)?.value ?? "";
-  return `${part("weekday")} ${part("day")} ${part("month")} ${part("hour")}:${part("minute")} ${part("dayPeriod").toUpperCase()}`;
+  return {
+    // An en space separates date and time, as in macOS.
+    date: `${part("weekday")} ${part("day")} ${part("month")} `,
+    time: `${part("hour")}:${part("minute")} ${part("dayPeriod").toUpperCase()}`,
+  };
 }
 
 /**
@@ -34,6 +38,7 @@ function formatClock(time: number): string {
 export function MenuBar() {
   const menus = useMenus();
   const now = useNow();
+  const clock = now ? formatClock(now) : null;
 
   return (
     <Bar>
@@ -53,7 +58,13 @@ export function MenuBar() {
           <BatteryIcon />
         </Decorative>
         <Clock dateTime={now ? new Date(now).toISOString() : undefined} title="Ashu's local time (IST)">
-          {now ? formatClock(now) : ""}
+          {clock && (
+            <>
+              {/* Phones show just the time, like iOS; the date needs room the menus can't spare. */}
+              <ClockDate>{clock.date}</ClockDate>
+              {clock.time}
+            </>
+          )}
         </Clock>
       </Status>
     </Bar>
@@ -125,4 +136,10 @@ const Clock = styled.time`
   padding: 0 6px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+`;
+
+const ClockDate = styled.span`
+  ${media.compact} {
+    display: none;
+  }
 `;
