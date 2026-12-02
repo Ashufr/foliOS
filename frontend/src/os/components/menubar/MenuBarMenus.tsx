@@ -2,6 +2,8 @@
 
 import { keyframes } from "@emotion/react";
 import styled from "@emotion/styled";
+
+import { media } from "@/styles/theme";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import type { MenuAction, MenuDefinition } from "./menuTypes";
@@ -130,6 +132,13 @@ const Row = styled.div`
   align-items: center;
   gap: 2px;
   height: 100%;
+
+  /* Phones: just the logo, app and File menus; View, Window and Help don't fit beside the clock. */
+  ${media.compact} {
+    & > :nth-child(n + 4) {
+      display: none;
+    }
+  }
 `;
 
 const MenuRoot = styled.div`
