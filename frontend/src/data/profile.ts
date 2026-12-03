@@ -5,7 +5,9 @@
  * shape the UI can render (lists, dates, links). Keep the two in sync when facts change.
  */
 
-export type Link = { label: string; href: string };
+import resume from "./resume.json";
+
+export type Link ={ label: string; href: string };
 
 export type Project = {
   id: string;
@@ -173,6 +175,6 @@ export const skills: Record<string, string[]> = {
   "Cloud & DevOps": ["Azure (APIM)", "Docker", "Kubernetes", "Argo CD", "Nginx", "CI/CD"],
 };
 
-/** Optional: place a PDF at public/resume.pdf and the Resume app shows and links it. */
-export const RESUME_PATH = "/resume.pdf";
-export const RESUME_DOWNLOAD_NAME = "Harashish_Chaine_Resume.pdf";
+/** The resume is served from R2 (img.harashish.in). Update it with `npm run resume`, which rewrites resume.json. */
+export const RESUME_PATH = resume.url;
+export const RESUME_DOWNLOAD_NAME = resume.downloadName;

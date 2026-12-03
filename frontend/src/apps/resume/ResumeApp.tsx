@@ -1,7 +1,7 @@
 "use client";
 
 import styled from "@emotion/styled";
-import { useEffect, useState } from "react";
+import { type MouseEvent, useEffect, useState } from "react";
 
 import { RESUME_DOWNLOAD_NAME, RESUME_PATH } from "@/data/profile";
 
@@ -9,7 +9,7 @@ import { Heading, LinkButton, Muted, Page } from "../shared/ui";
 
 type Status = "checking" | "available" | "missing";
 
-/** Shows public/resume.pdf when it exists, and a friendly placeholder until it's added. */
+/** Shows the resume (served from R2) when it's reachable, and a friendly placeholder otherwise. */
 export default function ResumeApp() {
   const status = useFileStatus(RESUME_PATH);
 
@@ -17,7 +17,7 @@ export default function ResumeApp() {
     return (
       <Viewer>
         <Toolbar>
-          <LinkButton href={RESUME_PATH} download={RESUME_DOWNLOAD_NAME} >
+          <LinkButton href={RESUME_PATH} download={RESUME_DOWNLOAD_NAME} onClick={downloadResume}>
             Download PDF
           </LinkButton>
         </Toolbar>
@@ -36,6 +36,25 @@ export default function ResumeApp() {
       </Muted>
     </Page>
   );
+}
+
+/**
+ * Browsers ignore `download` on cross-origin links, so fetch the PDF and save it under its proper name.
+ * If that fails, the click falls through to the link, which opens the PDF.
+ */
+async function downloadResume(event: MouseEvent<HTMLAnchorElement>) {
+  event.preventDefault();
+  try {
+    const response = await fetch(RESUME_PATH);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const url = URL.createObjectURL(await response.blob());
+    const link = Object.assign(document.createElement("a"), { href: url, download: RESUME_DOWNLOAD_NAME });
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch (error) {
+    console.warn("[foliOS] resume download failed", error);
+    window.open(RESUME_PATH, "_blank", "noopener");
+  }
 }
 
 /** Checks once (HEAD request) whether a static file exists, so the app never shows a broken PDF frame. */

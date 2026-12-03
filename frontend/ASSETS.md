@@ -82,7 +82,7 @@ own: monochrome SVG, 16×16 viewBox, single colour, at `public/os/menubar/<name>
 
 | Asset | Path | Format |
 |---|---|---|
-| Resume | `public/resume.pdf` | PDF |
+| Resume | `resume/resume.pdf`, then `npm run resume` (uploads to R2) | PDF |
 | Profile photo | `public/os/content/profile.jpg` | JPG, ≥ 1024×1024, square |
 | Project screenshots (optional) | `public/os/content/projects/<project-id>.webp` | WebP, 1600×1000, one per project (`bre`, `brem`, `upp`, `esi`, `ai-gateway`, `admin-portal`) |
 | Photos | `public/os/content/photos/*.webp` | WebP, long edge 2000 px (Bhangra, volleyball, cricket, GDSC) |
